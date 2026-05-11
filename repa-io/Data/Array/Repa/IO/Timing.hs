@@ -10,7 +10,10 @@ module Data.Array.Repa.IO.Timing
         , prettyTime)
 where
 import System.CPUTime
-import System.Time
+import Data.Time.Clock.System
+    ( SystemTime (..)
+    , getSystemTime
+    )
 
 
 -- Time -----------------------------------------------------------------------
@@ -58,8 +61,10 @@ getTime :: IO Time
 getTime =
   do
     cpu          <- getCPUTime
-    TOD sec pico <- getClockTime
-    return $ Time cpu (pico + sec * 1000000000000)
+    MkSystemTime sec nano <- getSystemTime
+    return $ Time cpu
+           $ fromIntegral sec * 1000000000000
+           + fromIntegral nano * 1000
 
 
 -- | Show a time as a string, in milliseconds.
