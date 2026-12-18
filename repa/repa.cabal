@@ -29,12 +29,12 @@ Flag no-template-haskell
 
 Library
   Build-Depends:
-        base                 >= 4.8 && < 4.21
+        base                 >= 4.8 && < 4.23
       , template-haskell
       , ghc-prim
       , vector               >= 0.11 && < 0.14
       , bytestring           >= 0.10 && < 0.13
-      , QuickCheck           >= 2.8  && < 2.16
+      , QuickCheck           >= 2.8  && < 2.20
 
   ghc-options:
         -Wall
